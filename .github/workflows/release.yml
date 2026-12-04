@@ -1,0 +1,19 @@
+name: release
+on:
+  workflow_call:
+    inputs:
+      file:
+        type: string
+        default: probe/req.txt
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: run probe
+        env:
+          FILE: ${{ inputs.file }}
+        run: bash probe/run.sh "$FILE"
